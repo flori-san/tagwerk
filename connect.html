@@ -7,8 +7,6 @@
 <meta name="description" content="Let Claude, or another app you choose, use your Tagwerk.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="icon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Work+Sans:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>
   /* Buttons only this page has: amber is the one to press, grey the other (brand.md). */
@@ -188,7 +186,7 @@ async function start() {
   }
   show("signin", false);
   // An Apple ID that has never been used in the app gets a new, empty account when it signs in here: say so instead of
-  // connecting an empty Tagwerk. Every account that has used the app has an `access` row (its free week or subscription).
+  // connecting an empty Tagwerk. Every account that has used the app has an `access` row (its free month or subscription).
   const { data: access } = await db.from("access").select("user_id").maybeSingle();
   if (!access) {
     await db.auth.signOut();
