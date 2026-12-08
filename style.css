@@ -5,7 +5,7 @@
 @font-face { font-family: "Big Shoulders Display"; font-weight: 700; font-display: swap; src: url("fonts/BigShouldersDisplay-Bold.ttf") format("truetype"); }
 @font-face { font-family: "Big Shoulders Display"; font-weight: 800; font-display: swap; src: url("fonts/BigShouldersDisplay-ExtraBold.ttf") format("truetype"); }
 
-/* Tagwerk's web pages (9 Nov 2026): amber is the brand, everything else grey, dark background (brand.md). */
+/* Feina's web pages (9 Nov 2026): amber is the brand, everything else grey, dark background (brand.md). */
 :root {
   --bg: #141416; --card: #1c1c1f; --ink: #f2f2f3; --soft: #b9b9bf; --faint: #85858c; --line: #2c2c31; --amber: #f5a623;
 }

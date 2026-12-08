@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Connect Tagwerk</title>
-<meta name="description" content="Let Claude, or another app you choose, use your Tagwerk.">
+<title>Connect Feina</title>
+<meta name="description" content="Let Claude, or another app you choose, use your Feina.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="icon.svg">
 <link rel="stylesheet" href="style.css">
@@ -24,17 +24,17 @@
 </head>
 <body>
 <main>
-<header><img src="icon.svg" alt=""><a href="./">Tagwerk</a><nav><a href="help.html">Help</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></nav></header>
+<header><img src="icon.svg" alt=""><a href="./">Feina</a><nav><a href="help.html">Help</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></nav></header>
 
 <!--
-  Tagwerk's OAuth consent page (27 Nov 2026, docs/claude-connector.md). When someone connects Tagwerk in Claude, Supabase
+  Feina's OAuth consent page (27 Nov 2026, docs/claude-connector.md). When someone connects Feina in Claude, Supabase
   Auth sends them here with ?authorization_id=…; they sign in with Apple (the same Apple ID as in the app), see who's
   asking and what it may do, and allow or deny. Opened without one, it lists the apps connected and lets them disconnect
   any of them. The publishable key below is the one inside the app: it's meant to be public, and row-level security
   keeps each person's data their own.
 -->
-<h1 id="title">Connect Tagwerk</h1>
-<p class="lead" id="lead">Sign in with the Apple ID you use in the Tagwerk app.</p>
+<h1 id="title">Connect Feina</h1>
+<p class="lead" id="lead">Sign in with the Apple ID you use in the Feina app.</p>
 
 <div id="signin" hidden>
   <div class="actions"><button class="primary" id="apple"> Sign in with Apple</button></div>
@@ -49,7 +49,7 @@
 
 <div id="consent" hidden>
   <div class="card">
-    <p><strong id="client">An app</strong> wants to use your Tagwerk. It will be able to:</p>
+    <p><strong id="client">An app</strong> wants to use your Feina. It will be able to:</p>
     <ul>
       <li>read your days: meals, food targets, habits, water and steps</li>
       <li>read your workouts, runs, swims and weigh-ins, and your weight goal</li>
@@ -67,13 +67,13 @@
 <div id="manage" hidden>
   <h2>Connected apps</h2>
   <ul class="apps" id="apps"></ul>
-  <p id="none" hidden>No apps are connected to your Tagwerk.</p>
+  <p id="none" hidden>No apps are connected to your Feina.</p>
   <p><a href="#" id="signout">Sign out of this page</a></p>
 </div>
 
 <p class="error" id="error" hidden></p>
 
-<footer><a href="./">Tagwerk</a><a href="help.html">Help</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><p>Stonefield Sp. z o.o., ul. Śniadeckich 10C/33, 60-774 Poznań, Poland. District Court Poznań – Nowe Miasto i Wilda in Poznań, 8th Commercial Division of the National Court Register; KRS 0001277274, NIP 7792614016, REGON 546122016; share capital PLN 5,000.</p></footer>
+<footer><a href="./">Feina</a><a href="help.html">Help</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><p>Stonefield Sp. z o.o., ul. Śniadeckich 10C/33, 60-774 Poznań, Poland. District Court Poznań – Nowe Miasto i Wilda in Poznań, 8th Commercial Division of the National Court Register; KRS 0001277274, NIP 7792614016, REGON 546122016; share capital PLN 5,000.</p></footer>
 </main>
 
 <script src="https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/en_US/appleid.auth.js"></script>
@@ -186,18 +186,18 @@ async function start() {
   }
   show("signin", false);
   // An Apple ID that has never been used in the app gets a new, empty account when it signs in here: say so instead of
-  // connecting an empty Tagwerk. Every account that has used the app has an `access` row (its free month or subscription).
+  // connecting an empty Feina. Every account that has used the app has an `access` row (its free month or subscription).
   const { data: access } = await db.from("access").select("user_id").maybeSingle();
   if (!access) {
     await db.auth.signOut();
-    $("lead").textContent = "This Apple ID isn't using Tagwerk yet. In the Tagwerk app on your iPhone, sign in with Apple " +
+    $("lead").textContent = "This Apple ID isn't using Feina yet. In the Feina app on your iPhone, sign in with Apple " +
       "(Account › Signed in as), then connect again.";
     show("signin");
     return;
   }
   if (!authorizationId) {
     $("title").textContent = "Your connected apps";
-    $("lead").textContent = "Apps you've allowed to use your Tagwerk. Disconnect one and it loses access straight away.";
+    $("lead").textContent = "Apps you've allowed to use your Feina. Disconnect one and it loses access straight away.";
     show("manage");
     return listApps();
   }
